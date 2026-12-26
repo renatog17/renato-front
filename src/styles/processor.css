@@ -1,0 +1,274 @@
+.cpu {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 640px;
+  font-family: var(--font-mono);
+}
+.chip-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 470;
+  isolation: isolate;
+  pointer-events: none;
+}
+.chip-scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chip-scene > .circuit-board {
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  mask-image: radial-gradient(ellipse 41% 44% at 55% 50%, black 0%, black 30%, transparent 98%);
+}
+.chip {
+  filter: drop-shadow(0px 15px 22px #010c23aa);
+}
+.readouts {
+  font-weight: 520;
+  font-size: 18px;
+}
+.readouts text {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.signal-label {
+  font-size: 15px;
+  fill: var(--accent);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.signal-value {
+  fill: var(--text);
+  animation: signal 0.5s ease-out;
+}
+@keyframes signal {
+  from {
+    fill: var(--accent);
+  }
+}
+.pulse-track {
+  animation: flow 3s linear infinite;
+  stroke-dasharray: 6 94;
+  animation-play-state: paused;
+}
+.running .pulse-track {
+  animation-play-state: running;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.cpu-console {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  width: min(100%, 425px);
+  padding: 7px 8px 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 25px #01050c14;
+}
+.cpu-console .icon-button {
+  width: 36px;
+  height: 36px;
+}
+.cpu-console .playback {
+  background-color: var(--tint);
+  color: var(--accent);
+  margin-right: 3px;
+}
+.cpu-console .playback:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+.cpu-console .separator {
+  margin: 0 7px;
+}
+.instruction {
+  gap: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.instruction i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--muted);
+}
+.instruction i.live {
+  background-color: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+.address {
+  color: var(--muted);
+}
+.instruction code {
+  color: var(--accent);
+}
+.cpu-inspector {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.cpu-inspector h3 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.cpu-inspector ol,
+.architecture {
+  display: grid;
+  gap: 2px;
+  position: relative;
+}
+.cpu-inspector li {
+  border-radius: 5px;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.cpu-inspector li[aria-current] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.cpu-inspector li span {
+  color: var(--muted);
+  margin-right: 1em;
+}
+.architecture {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+  row-gap: 22px;
+}
+.architecture svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.architecture .transfer {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 25 100;
+  animation: data-flow 1s linear forwards;
+}
+@keyframes data-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.architecture div {
+  padding: 10px 1px;
+  text-align: center;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.architecture strong {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.cpu-explain {
+  font: 15px/1.65 var(--font-sans);
+  color: var(--copy);
+  margin: 18px 0;
+}
+.processor-dialog .cpu-console {
+  width: 100%;
+}
+@media (min-width: 580px) {
+  .cpu-inspector {
+    grid-template-columns: 40% 1fr;
+  }
+  .cpu-console {
+    padding: 9px 11px 9px 19px;
+  }
+  .cpu-console .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+  .instruction {
+    font-size: 14px;
+    gap: 15px;
+  }
+}
+@media (min-width: 980px) {
+  .cpu {
+    left: 2%;
+  }
+  .cpu > .cpu-console {
+    margin-top: -1%;
+    width: min(90%, 435px);
+  }
+}
+@media (max-width: 579px) {
+  .chip-scene {
+    width: 106%;
+    margin-left: -3%;
+  }
+  .readouts {
+    font-size: 21px;
+  }
+  .signal-label {
+    font-size: 18px;
+  }
+  .cpu-inspector ol {
+    grid-template-columns: 1fr 1fr;
+    font-size: 11px;
+  }
+  .cpu-inspector li {
+    padding-inline: 2px;
+  }
+  .cpu-inspector li span {
+    margin-right: 0.5em;
+  }
+  .cpu-console {
+    padding-inline: 10px 4px;
+  }
+  .cpu-console .separator {
+    margin: 0 3px;
+  }
+  .instruction {
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .instruction .address {
+    display: none;
+  }
+  .cpu-inspector ol {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .cpu-console .icon-button {
+    width: 32px;
+  }
+  .instruction {
+    font-size: 11px;
+  }
+}

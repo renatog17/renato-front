@@ -1,0 +1,327 @@
+.lab-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 36px;
+}
+.lab-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 2px;
+  font-weight: 520;
+  color: var(--muted);
+  font-size: clamp(12px, 3.3vw, 16px);
+  border-bottom: 2px solid var(--border);
+}
+.lab-choices button:hover,
+.lab-choices button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: linear-gradient(0deg, var(--tint), transparent);
+}
+.experiment {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+.experiment > div {
+  min-width: 0;
+}
+.experiment-status {
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.experiment-status::before {
+  content: '';
+  display: inline-block;
+  margin: 0 10px 2px 0;
+  border: 1px solid;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+}
+.experiment h3 {
+  font-size: clamp(27px, 2.6vw, 37px);
+  margin: 16px 0 20px;
+  letter-spacing: -0.045em;
+}
+.experiment h3 + p {
+  color: var(--copy);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.experiment ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.experiment ul li::before {
+  content: '+';
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-right: 12px;
+}
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 14px;
+  border-radius: 14px;
+  font: 13px/1.55 var(--font-mono);
+  text-align: center;
+  border: 1px solid var(--border);
+  background-color: var(--panel);
+  background-image: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+.demo h4 {
+  margin-bottom: 26px;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.demo-note {
+  text-align: center;
+  color: var(--muted);
+  font: 14px/1.55 var(--font-sans);
+  margin-top: 22px;
+}
+.compiler ol {
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+}
+.compiler ol::before {
+  content: '';
+  height: 100%;
+  top: 0;
+  left: 50%;
+  position: absolute;
+  width: 1px;
+  background: var(--accent);
+  z-index: -1;
+}
+.compiler button {
+  width: 100%;
+  background: var(--panel);
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px 10px;
+  text-align: left;
+}
+.compiler button span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.compiler button strong {
+  font: 530 14px var(--font-sans);
+  letter-spacing: -0.015em;
+}
+.compiler button code {
+  grid-column: 2;
+  font-size: 11px;
+  color: var(--accent);
+}
+.compiler button:hover,
+.compiler button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+.compiler .demo-note {
+  min-height: 4.65em;
+}
+.bits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 6px;
+  width: 100%;
+}
+.bits strong {
+  margin-right: 6px;
+}
+.bits span {
+  width: 2em;
+  text-align: right;
+  color: var(--muted);
+}
+.bits button {
+  width: min(10%, 39px);
+  height: 39px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+}
+.bits button:hover,
+.bits button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--tint);
+}
+.alu svg {
+  width: 95%;
+  max-width: 355px;
+}
+.alu output {
+  font-size: 14px;
+}
+.alu output strong {
+  color: var(--mint);
+  font-size: 18px;
+}
+.flags {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.alu .segmented {
+  margin-top: 20px;
+  align-self: center;
+  max-width: 100%;
+}
+.alu .segmented button {
+  padding: 7px clamp(7px, 2vw, 16px);
+}
+.wave-display {
+  width: 100%;
+}
+.wave-axis {
+  width: 94%;
+  font-size: 11px;
+  color: var(--muted);
+}
+.sliders {
+  width: 94%;
+  display: grid;
+  gap: 10px;
+  margin-top: 25px;
+}
+.sliders label {
+  color: var(--mint);
+  font-size: 13px;
+  display: grid;
+  text-align: left;
+  gap: 5px;
+}
+.sliders label + label {
+  color: var(--violet);
+}
+.sliders b {
+  float: right;
+  font-weight: 500;
+}
+.sliders input {
+  width: 100%;
+  height: 22px;
+  accent-color: currentColor;
+  cursor: pointer;
+}
+.ternary label,
+.ternary output {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+.ternary input {
+  text-align: center;
+  width: 75%;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background-color: var(--surface);
+  font-size: 24px;
+  border-radius: 8px;
+  padding: 8px 0 8px 15px;
+}
+.ternary svg {
+  color: var(--accent);
+  margin: 19px 0;
+}
+.trits {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+.trits b {
+  width: min(8%, 43px);
+  padding: 9px 0;
+  font-size: clamp(17px, 4vw, 22px);
+  background: var(--surface);
+  border-radius: 4px;
+  color: var(--muted);
+}
+.trits b[data-digit='1'] {
+  color: var(--accent);
+}
+.trits b[data-digit='2'] {
+  color: var(--mint);
+}
+.powers span {
+  white-space: nowrap;
+}
+@media (min-width: 500px) {
+  .demo {
+    padding: 32px;
+  }
+  .compiler button {
+    grid-template-columns: auto 1fr auto;
+    padding: 12px;
+    gap: 8px;
+  }
+  .compiler button code {
+    grid-column: auto;
+  }
+  .compiler .demo-note {
+    min-height: 3.1em;
+  }
+  .bits {
+    gap: 6px;
+  }
+}
+@media (min-width: 700px) {
+  .lab-choices {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 50px;
+  }
+  .lab-choices button {
+    gap: 10px;
+    padding: 20px 5px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 940px) {
+  .experiment {
+    grid-template-columns: 42% 52%;
+    gap: 6%;
+  }
+  .demo {
+    min-height: 495px;
+  }
+  .compiler button code {
+    font-size: clamp(10px, 1vw, 13px);
+  }
+  .compiler button {
+    padding: 13px;
+  }
+  .sliders {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
