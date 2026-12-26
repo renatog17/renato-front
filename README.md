@@ -71,3 +71,4 @@ Os componentes de apresentação ficam em `src/components/`. A lógica em `src/s
 
 Tema e idioma usam as chaves `ro-theme` e `ro-lang` do armazenamento local. A preferência por movimento reduzido desativa animações e a partida automática da CPU. As fontes variáveis são empacotadas pelo Vite. As licenças correspondentes ficam em `public/licenses/`.
 # renato-front
+# renato-front
